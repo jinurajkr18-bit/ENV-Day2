@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Engineering Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <div id="quiz-header">
+            <h2 id="question">Question Text</h2>
+            <hr>
+        </div>
+        <div class="options">
+            <button class="btn" onclick="checkAnswer(0)" id="opt0">Option 1</button>
+            <button class="btn" onclick="checkAnswer(1)" id="opt1">Option 2</button>
+            <button class="btn" onclick="checkAnswer(2)" id="opt2">Option 3</button>
+            <button class="btn" onclick="checkAnswer(3)" id="opt3">Option 4</button>
+        </div>
+        <div id="feedback"></div>
+        <div id="score-container">
+            <p>Score: <span id="score">0</span></p>
+            <button id="next-btn" onclick="loadQuestion()" style="display:none;">Next Question</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                q: "What is the Surface Overflow Rate (SOR) unit?",
+                options: ["m/sec", "lit/day/m²", "m³/sec", "kg/m³"],
+                correct: 1
+            },
+            {
+                q: "Primary coagulant used in India is?",
+                options: ["Ferric Chloride", "Lime", "Alum", "Soda Ash"],
+                correct: 2
+            }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = quizData[currentIdx];
+            document.getElementById("question").innerText = q.q;
+            document.getElementById("feedback").innerText = "";
+            document.getElementById("next-btn").style.display = "none";
+            
+            for(let i=0; i<4; i++) {
+                const btn = document.getElementById(`opt${i}`);
+                btn.innerText = q.options[i];
+                btn.disabled = false;
+                btn.style.backgroundColor = "#fff";
+            }
+        }
+
+        function checkAnswer(selected) {
+            const correct = quizData[currentIdx].correct;
+            const feedback = document.getElementById("feedback");
+            
+            if(selected === correct) {
+                score++;
+                document.getElementById(`opt${selected}`).style.backgroundColor = "#c8e6c9";
+                feedback.innerText = "Correct! 🎉";
+            } else {
+                document.getElementById(`opt${selected}`).style.backgroundColor = "#ffcdd2";
+                feedback.innerText = "Wrong! ❌";
+            }
+
+            document.getElementById("score").innerText = score;
+            document.querySelectorAll(".btn").forEach(b => b.disabled = true);
+            document.getElementById("next-btn").style.display = "block";
+            currentIdx++;
+        }
+
+        loadQuestion();
+    <script>
+    const quizData = [
+        {
+            q: "In a continuous flow settling tank, the theoretical removal efficiency of particles with settling velocity (Vs) less than overflow rate (Vo) is:",
+            options: ["Vs / Vo", "Vo / Vs", "1 - (Vs / Vo)", "Zero"],
+            correct: 0
+        },
+        {
+            q: "Which coagulant is most commonly used in municipal water treatment in India?",
+            options: ["Ferric Chloride", "Alum", "Sodium Aluminate", "Copperas"],
+            correct: 1
+        },
+        {
+            q: "According to the Schulze-Hardy Rule, coagulating power increases with an ion's:",
+            options: ["Molecular Weight", "Valence (Charge)", "Solubility", "Density"],
+            correct: 1
+        },
+        {
+            q: "What is the primary purification mechanism in a Slow Sand Filter?",
+            options: ["Straining", "Biological action (Schmutzdecke)", "Flocculation", "Adsorption"],
+            correct: 1
+        },
+        {
+            q: "A Rapid Sand Filter filters 5000 L/hr/m². For a daily demand of 2.4 million liters, the area required is:",
+            options: ["10 m²", "20 m²", "48 m²", "480 m²"],
+            correct: 1
+        },
+        {
+            q: "The 'degree of agitation' in a flocculator is measured by:",
+            options: ["Detention time", "Velocity Gradient (G)", "Settling velocity", "Flow rate"],
+            correct: 1
+        },
+        {
+            q: "Air binding in filters is caused by:",
+            options: ["High turbidity", "Negative head", "Excessive backwash", "Algae"],
+            correct: 1
+        },
+        {
+            q: "Typical Surface Overflow Rate for plain sedimentation tanks is:",
+            options: ["15,000-30,000 L/d/m²", "40,000-50,000 L/d/m²", "500-1000 L/d/m²", "2,000-5,000 L/d/m²"],
+            correct: 0
+        },
+        {
+            q: "During backwashing, the sand bed expansion in a Rapid Sand Filter is typically:",
+            options: ["5-10%", "25-50%", "80-100%", "0%"],
+            correct: 1
+        },
+        {
+            q: "In an ideal rectangular settling tank, efficiency is independent of:",
+            options: ["Surface Area", "Depth of the tank", "Settling velocity", "Flow rate"],
+            correct: 1
+        }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        if (currentIdx >= quizData.length) {
+            showFinalScore();
+            return;
+        }
+        
+        const q = quizData[currentIdx];
+        document.getElementById("question").innerText = `Q${currentIdx + 1}: ${q.q}`;
+        document.getElementById("feedback").innerText = "";
+        document.getElementById("next-btn").style.display = "none";
+        
+        for(let i=0; i<4; i++) {
+            const btn = document.getElementById(`opt${i}`);
+            btn.innerText = q.options[i];
+            btn.disabled = false;
+            btn.style.backgroundColor = "#fff";
+            btn.style.color = "#000";
+        }
+    }
+
+    function checkAnswer(selected) {
+        const correct = quizData[currentIdx].correct;
+        const feedback = document.getElementById("feedback");
+        
+        if(selected === correct) {
+            score++;
+            document.getElementById(`opt${selected}`).style.backgroundColor = "#c8e6c9";
+            feedback.innerText = "Correct! 🎯";
+        } else {
+            document.getElementById(`opt${selected}`).style.backgroundColor = "#ffcdd2";
+            document.getElementById(`opt${correct}`).style.backgroundColor = "#c8e6c9";
+            feedback.innerText = "Incorrect. The green option was correct.";
+        }
+
+        document.getElementById("score").innerText = score;
+        document.querySelectorAll(".btn").forEach(b => b.disabled = true);
+        document.getElementById("next-btn").style.display = "block";
+        document.getElementById("next-btn").innerText = (currentIdx === quizData.length - 1) ? "See Results" : "Next Question";
+        currentIdx++;
+    }
+
+    function showFinalScore() {
+        const container = document.querySelector(".quiz-container");
+        container.innerHTML = `
+            <h2>Quiz Completed!</h2>
+            <p style="font-size: 1.5rem;">Your Final Score: <strong>${score} / ${quizData.length}</strong></p>
+            <button onclick="location.reload()" class="btn" style="background: #007bff; color: white;">Restart Quiz</button>
+        `;
+    }
+
+    loadQuestion();
+</script>
+</body><script>
+    const quizData = [
+        {
+            q: "In a continuous flow settling tank, the theoretical removal efficiency of particles with settling velocity (Vs) less than overflow rate (Vo) is:",
+            options: ["Vs / Vo", "Vo / Vs", "1 - (Vs / Vo)", "Zero"],
+            correct: 0
+        },
+        {
+            q: "Which coagulant is most commonly used in municipal water treatment in India?",
+            options: ["Ferric Chloride", "Alum", "Sodium Aluminate", "Copperas"],
+            correct: 1
+        },
+        {
+            q: "According to the Schulze-Hardy Rule, coagulating power increases with an ion's:",
+            options: ["Molecular Weight", "Valence (Charge)", "Solubility", "Density"],
+            correct: 1
+        },
+        {
+            q: "What is the primary purification mechanism in a Slow Sand Filter?",
+            options: ["Straining", "Biological action (Schmutzdecke)", "Flocculation", "Adsorption"],
+            correct: 1
+        },
+        {
+            q: "A Rapid Sand Filter filters 5000 L/hr/m². For a daily demand of 2.4 million liters, the area required is:",
+            options: ["10 m²", "20 m²", "48 m²", "480 m²"],
+            correct: 1
+        },
+        {
+            q: "The 'degree of agitation' in a flocculator is measured by:",
+            options: ["Detention time", "Velocity Gradient (G)", "Settling velocity", "Flow rate"],
+            correct: 1
+        },
+        {
+            q: "Air binding in filters is caused by:",
+            options: ["High turbidity", "Negative head", "Excessive backwash", "Algae"],
+            correct: 1
+        },
+        {
+            q: "Typical Surface Overflow Rate for plain sedimentation tanks is:",
+            options: ["15,000-30,000 L/d/m²", "40,000-50,000 L/d/m²", "500-1000 L/d/m²", "2,000-5,000 L/d/m²"],
+            correct: 0
+        },
+        {
+            q: "During backwashing, the sand bed expansion in a Rapid Sand Filter is typically:",
+            options: ["5-10%", "25-50%", "80-100%", "0%"],
+            correct: 1
+        },
+        {
+            q: "In an ideal rectangular settling tank, efficiency is independent of:",
+            options: ["Surface Area", "Depth of the tank", "Settling velocity", "Flow rate"],
+            correct: 1
+        }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        if (currentIdx >= quizData.length) {
+            showFinalScore();
+            return;
+        }
+        
+        const q = quizData[currentIdx];
+        document.getElementById("question").innerText = `Q${currentIdx + 1}: ${q.q}`;
+        document.getElementById("feedback").innerText = "";
+        document.getElementById("next-btn").style.display = "none";
+        
+        for(let i=0; i<4; i++) {
+            const btn = document.getElementById(`opt${i}`);
+            btn.innerText = q.options[i];
+            btn.disabled = false;
+            btn.style.backgroundColor = "#fff";
+            btn.style.color = "#000";
+        }
+    }
+
+    function checkAnswer(selected) {
+        const correct = quizData[currentIdx].correct;
+        const feedback = document.getElementById("feedback");
+        
+        if(selected === correct) {
+            score++;
+            document.getElementById(`opt${selected}`).style.backgroundColor = "#c8e6c9";
+            feedback.innerText = "Correct! 🎯";
+        } else {
+            document.getElementById(`opt${selected}`).style.backgroundColor = "#ffcdd2";
+            document.getElementById(`opt${correct}`).style.backgroundColor = "#c8e6c9";
+            feedback.innerText = "Incorrect. The green option was correct.";
+        }
+
+        document.getElementById("score").innerText = score;
+        document.querySelectorAll(".btn").forEach(b => b.disabled = true);
+        document.getElementById("next-btn").style.display = "block";
+        document.getElementById("next-btn").innerText = (currentIdx === quizData.length - 1) ? "See Results" : "Next Question";
+        currentIdx++;
+    }
+
+    function showFinalScore() {
+    const container = document.querySelector(".quiz-container");
+    let caption = "";
+    let captionClass = "";
+
+    // The "Vaazha" Logic
+    if (score >= 8) {
+        caption = "Congratulations u are not a VAAAZHAAAA...";
+        captionClass = "success-text";
+    } else {
+        caption = "Congratulations you are a VAAAZHAAAA.....";
+        captionClass = "fail-text";
+    }
+
+    container.innerHTML = `
+        <div style="text-align: center;">
+            <h2>Quiz Completed!</h2>
+            <p style="font-size: 1.5rem;">Your Final Score: <strong>${score} / ${quizData.length}</strong></p>
+            <h3 class="${captionClass}" style="margin: 20px 0; font-style: italic;">${caption}</h3>
+            <button onclick="location.reload()" class="btn" style="background: #007bff; color: white; width: 100%;">Try Again</button>
+        </div>
+    `;
+}
+
+    loadQuestion();
+</script>
+</html>
